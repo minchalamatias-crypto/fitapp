@@ -1,87 +1,76 @@
-"use client";
-
-import { useState } from "react";
-import { signIn } from "next-auth/react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Suspense } from "react";
+import { signIn } from "@/lib/auth";
 
-function LoginForm() {
-  const router = useRouter();
-  const params = useSearchParams();
-  const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ registered?: string; error?: string }>;
+}) {
+  const { registered, error } = await searchParams;
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
+  async function login(formData: FormData) {
+    "use server";
+    const email    = formData.get("email")    as string;
+    const password = formData.get("password") as string;
 
-    const res = await signIn("credentials", {
-      email: form.email,
-      password: form.password,
-      redirect: false,
-    });
-
-    if (res?.error) {
-      setError("Email o contraseña incorrectos");
-      setLoading(false);
-      return;
+    try {
+      await signIn("credentials", { email, password, redirectTo: "/dashboard" });
+    } catch (e) {
+      const err = e as { message?: string; digest?: string };
+      if (err?.digest?.startsWith("NEXT_REDIRECT")) throw e;
+      redirect("/login?error=Email+o+contrase%C3%B1a+incorrectos");
     }
-
-    router.push("/dashboard");
-    router.refresh();
   }
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <h1 className="text-4xl font-black text-center mb-2">
-          FIT<span className="text-orange-500">APP</span>
+          VY<span className="text-orange-500">TAL</span>
         </h1>
         <p className="text-center text-gray-400 mb-10">Bienvenido de vuelta</p>
 
-        {params.get("registered") && (
+        {registered && (
           <div className="bg-green-500/10 border border-green-500/30 text-green-400 rounded-xl px-4 py-3 mb-6 text-sm text-center">
-            Cuenta creada exitosamente. Inicia sesión para continuar.
+            Cuenta creada. Inicia sesión para continuar.
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={login} className="space-y-4">
           <div>
             <label className="block text-sm text-gray-400 mb-2">Email</label>
             <input
               type="email"
+              name="email"
               required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
               placeholder="tu@email.com"
+              className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
             />
           </div>
+
           <div>
             <label className="block text-sm text-gray-400 mb-2">Contraseña</label>
             <input
               type="password"
+              name="password"
               required
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
               placeholder="Tu contraseña"
+              className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
             />
           </div>
+
           {error && (
-            <p className="text-red-500 text-sm bg-red-500/10 rounded-xl px-4 py-3">
-              {error}
+            <p className="text-red-400 text-sm bg-red-500/10 rounded-xl px-4 py-3">
+              {decodeURIComponent(error)}
             </p>
           )}
+
           <button
             type="submit"
-            disabled={loading}
-            className="w-full bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-bold py-4 rounded-xl text-lg transition-all"
+            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-xl text-lg transition-all"
           >
-            {loading ? "Entrando..." : "Iniciar sesión"}
+            Iniciar sesión
           </button>
         </form>
 
@@ -93,13 +82,5 @@ function LoginForm() {
         </p>
       </div>
     </div>
-  );
-}
-
-export default function LoginPage() {
-  return (
-    <Suspense>
-      <LoginForm />
-    </Suspense>
   );
 }

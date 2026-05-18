@@ -8,11 +8,8 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-orange-600/20 to-black" />
         <div className="relative z-10 max-w-4xl mx-auto">
           <h1 className="text-6xl font-black tracking-tight mb-4">
-            FIT<span className="text-orange-500">APP</span>
+            VY<span className="text-orange-500">TAL</span>
           </h1>
-          <p className="text-2xl text-gray-300 mb-4 font-light">
-            El Instagram del fitness
-          </p>
           <p className="text-gray-400 max-w-xl mx-auto mb-10 text-lg">
             Conecta con gimnasios, entrenadores y comparte tu progreso con la comunidad fitness más grande.
           </p>
@@ -37,7 +34,7 @@ export default function LandingPage() {
       <section className="py-24 px-6 bg-zinc-950">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-16">
-            Para todos en el mundo <span className="text-orange-500">fitness</span>
+            Una plataforma para todos en el mundo <span className="text-orange-500">fitness</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <UserCard
@@ -94,7 +91,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-white/10 py-8 text-center text-gray-500">
-        <p>© 2024 FitApp. Todos los derechos reservados.</p>
+        <p>© 2024 Vytal. Todos los derechos reservados.</p>
       </footer>
     </main>
   );

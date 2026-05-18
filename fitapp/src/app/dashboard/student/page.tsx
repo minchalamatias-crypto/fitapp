@@ -24,7 +24,7 @@ export default async function StudentDashboard() {
     <div className="min-h-screen bg-black text-white">
       <header className="border-b border-white/10 px-6 py-4 flex items-center justify-between">
         <h1 className="text-2xl font-black">
-          FIT<span className="text-orange-500">APP</span>
+          VY<span className="text-orange-500">TAL</span>
         </h1>
         <div className="flex items-center gap-4">
           <span className="text-gray-400 text-sm">{session.user.name}</span>
